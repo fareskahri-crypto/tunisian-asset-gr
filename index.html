@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startup Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{--paper:#fbf9f3;--kraft:#ead7a6;--ink:#1d1a16;--ink2:#5b5447;--seal:#b3261e;--line:#c9b68c;--late:#a3201a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#fff 0%,#fbf9f3 50%,#efe5cc 100%);color:var(--ink);font:15px/1.55 'Noto Serif SC',Georgia,serif}
+h1{font:700 30px/1.1 'Cormorant Garamond',Georgia,serif;margin:0}
+small,.muted{color:var(--ink2)}
+input,button,label{font:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;max-width:1240px;margin:0 auto;padding:20px 18px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{display:inline-flex;width:40px;height:40px;background:var(--seal);color:#fff;font:24px 'Ma Shan Zheng',serif;align-items:center;justify-content:center;border-radius:4px;transform:rotate(-4deg);box-shadow:2px 2px 0 #5c110c;flex:0 0 auto}
+.tabs{display:flex;gap:6px;align-self:flex-end}
+.ftab{padding:10px 24px;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;background:var(--kraft);color:var(--ink2);cursor:pointer;margin-bottom:-1px;font-weight:600}
+.ftab[aria-selected="true"]{background:var(--paper);color:var(--ink);border-top:3px solid var(--seal)}
+.who{font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.who input{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;width:150px}
+.lockbtn{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:13px}
+.banner{max-width:1240px;margin:14px auto 0;padding:10px 16px;background:#fff4d6;border:1px solid #d2b06a;border-radius:10px;font-size:14px}
+.lock{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--paper);z-index:20;padding:20px}
+.lockbox{display:grid;gap:12px;width:min(340px,100%);text-align:center}
+.lockbox h2{margin:6px 0 0;font:700 26px 'Cormorant Garamond',serif}
+.lockbox input{padding:12px;font-size:22px;letter-spacing:.3em;text-align:center;border:1px solid var(--line);border-radius:10px;background:#fff}
+.lockbox button{padding:12px;border:0;border-radius:10px;background:var(--seal);color:#fff;cursor:pointer;font-size:16px}
+.lockbox button:disabled{opacity:.6}
+.err{color:var(--seal);min-height:1.5em;margin:0;font-size:14px}
+.app{display:grid;grid-template-columns:270px 1fr;gap:22px;max-width:1240px;margin:0 auto;padding:18px}
+.app.full{grid-template-columns:1fr}
+main{min-width:0}
+.pins{background:#fffdf7;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:16px;align-self:start;position:sticky;top:16px;box-shadow:6px 8px 0 #1d1a1618}
+.pins h2{margin:0;font:700 22px 'Cormorant Garamond',serif}
+.pins ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.pins li{border-left:3px solid var(--seal);background:#fff;padding:8px 10px;border-radius:6px}
+.pins li b{display:block;font-size:14px}
+.pins li small{display:block}
+.pins li.is-done b{text-decoration:line-through;color:#9a9080}
+.pins button{margin-top:4px;border:0;background:none;color:var(--seal);text-decoration:underline;cursor:pointer;padding:0;font-size:12px}
+.newfolder{display:flex;gap:8px;flex-wrap:wrap}
+.newfolder input,.add input,.chatform input{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}
+.newfolder input{flex:1;max-width:340px}
+.newfolder button,.add button,.chatform button{padding:9px 16px;border:0;border-radius:8px;background:var(--seal);color:#fff;cursor:pointer}
+details.folder{margin-top:20px}
+summary.tab{display:inline-flex;gap:10px;align-items:center;list-style:none;cursor:pointer;padding:9px 18px;background:var(--kraft);border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;font-weight:600;position:relative;top:1px}
+summary.tab::-webkit-details-marker{display:none}
+summary.tab span{font-size:13px;color:var(--ink2);font-weight:400}
+details[open] summary.tab{background:var(--paper)}
+.fbody{background:var(--paper);border:1px solid var(--line);border-radius:0 12px 12px 12px;padding:12px 14px 14px;box-shadow:6px 8px 0 #1d1a1614}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.task{background:#fff;border:1px solid #e4dbc6;border-radius:8px;padding:9px 12px}
+.task label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.task input[type=checkbox]{margin-top:4px;accent-color:var(--seal);width:17px;height:17px;flex:0 0 auto}
+.task.done span{text-decoration:line-through;color:#9a9080}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--ink2);margin-top:6px;padding-left:27px}
+.meta button{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 9px;cursor:pointer;font-size:12px}
+.due{padding:1px 8px;border-radius:999px;background:#efe6cf}
+.due.late{background:var(--late);color:#fff}
+.add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.add input[name=text]{flex:1;min-width:180px}
+.empty{color:var(--ink2);font-style:italic;padding:6px 2px}
+.chatlog{height:62vh;min-height:340px;overflow-y:auto;background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;align-content:start;gap:10px}
+.msg{background:#fff;border:1px solid #e4dbc6;border-radius:10px;padding:8px 12px}
+.mh{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.mh time{color:var(--ink2);font-size:12px}
+.msg p{margin:4px 0 0;white-space:pre-wrap;word-break:break-word}
+.pv{display:block;margin-top:8px}
+.pv img{display:block;max-width:100%;max-height:340px;border-radius:8px;border:1px solid #e4dbc6}
+.pv .nopvtxt{display:none;color:var(--ink2);font-size:13px}
+.pv.nopv img{display:none}
+.pv.nopv .nopvtxt{display:inline}
+.filecard{display:inline-flex;gap:8px;align-items:center;margin-top:8px;padding:8px 12px;border:1px dashed var(--line);border-radius:8px;color:var(--ink);text-decoration:none;background:#fffdf7}
+.filecard small{color:var(--ink2)}
+.chatform{display:flex;gap:8px;margin-top:12px;align-items:center}
+.chatform input{flex:1;padding:11px 14px;border-radius:10px}
+.attach{padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;white-space:nowrap}
+.chatform button{padding:11px 22px;border-radius:10px}
+#viewChat.dragging .chatlog{outline:3px dashed var(--seal);outline-offset:-6px}
+.boardbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.boardbar button{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.boardbar button[aria-pressed="true"]{background:var(--seal);color:#fff;border-color:var(--seal)}
+.boardbar label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink2)}
+.board{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fffdf7;border:1px solid var(--line);border-radius:12px;touch-action:none;cursor:crosshair;box-shadow:6px 8px 0 #1d1a1614}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;transition:transform .3s;max-width:90vw;z-index:30}
+.toast.show{transform:translateX(-50%)}
+@media(max-width:860px){.app{grid-template-columns:1fr}.pins{position:static}.top{align-items:flex-start}.tabs{align-self:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="lock" class="lock">
+ <form id="lockForm" class="lockbox">
+  <span class="seal" style="margin:0 auto">印</span>
+  <h2>Enter password</h2>
+  <p class="muted">Only people with the password can see tasks, chat, and the whiteboard. The first person to unlock a new site sets the password.</p>
+  <input id="pass" type="password" inputmode="numeric" autocomplete="current-password" required>
+  <button id="unlockBtn">Unlock</button>
+  <p id="lockErr" class="err"></p>
+ </form>
+</div>
+
+<header class="top">
+ <div class="brand"><span class="seal">创</span><div><h1>Startup Command Center</h1><small>Tasks, chat, and a shared whiteboard for everyone</small></div></div>
+ <nav class="tabs" role="tablist">
+  <button role="tab" class="ftab" data-view="tasks" aria-selected="true">Tasks</button>
+  <button role="tab" class="ftab" data-view="chat" aria-selected="false">Chat</button>
+  <button role="tab" class="ftab" data-view="board" aria-selected="false">Whiteboard</button>
+ </nav>
+ <div class="who">
+  <label>Your name <input id="who" maxlength="40" placeholder="Anonymous"></label>
+  <button id="lockBtn" class="lockbtn">Lock</button>
+ </div>
+</header>
+<div id="banner" class="banner" hidden></div>
+<div class="app" id="app">
+ <aside id="aside" class="pins">
+  <h2>Pinned</h2>
+  <p class="muted">Pin anything you need to look into. Everyone sees it here.</p>
+  <ul id="pinList"></ul>
+ </aside>
+ <main>
+  <section id="viewTasks">
+   <form id="newFolder" class="newfolder">
+    <input name="name" maxlength="60" placeholder="New folder name" required>
+    <button>Create folder</button>
+   </form>
+   <div id="folders"></div>
+  </section>
+
+  <section id="viewChat" hidden>
+   <div id="chatlog" class="chatlog"></div>
+   <form id="chatForm" class="chatform">
+    <input id="chatInput" maxlength="5000" placeholder="Write a message, or drop any file here" autocomplete="off">
+    <label class="attach">📎 Attach<input id="chatFile" type="file" multiple hidden></label>
+    <button>Send</button>
+   </form>
+  </section>
+
+  <section id="viewBoard" hidden>
+   <div class="boardbar">
+    <button data-tool="pen" aria-pressed="true">Pen</button>
+    <button data-tool="text" aria-pressed="false">Text</button>
+    <button data-tool="eraser" aria-pressed="false">Eraser</button>
+    <button id="imgBtn">Image</button>
+    <label>Color <input id="color" type="color" value="#1d1a16"></label>
+    <label>Size <input id="size" type="range" min="2" max="30" value="6"></label>
+    <button id="undo">Undo</button>
+    <input id="boardFile" type="file" accept="image/*" multiple hidden>
+   </div>
+   <div id="boardWrap">
+    <svg id="board" class="board" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg"><g id="items"></g></svg>
+   </div>
+   <p class="muted">Everyone sees changes live. Drop images onto the board to place them.</p>
+  </section>
+ </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const cfg=window.APP_CONFIG||{};
+const LIVE=!!(window.supabase&&cfg.supabaseUrl&&cfg.supabaseAnonKey&&!cfg.supabaseUrl.includes("YOUR-PROJECT")&&!cfg.supabaseAnonKey.includes("YOUR-ANON"));
+const sb=LIVE?supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null;
+const LKEY="command-center-local-v1";
+const NS="http://www.w3.org/2000/svg";
+const uid=()=>crypto.randomUUID();
+const now=()=>new Date().toISOString();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const fmtSize=n=>!n?"":n<1024?n+" B":n<1048576?Math.round(n/1024)+" KB":(n/1048576).toFixed(1)+" MB";
+const safeName=n=>n.replace(/[^\w.\-]+/g,"_").slice(-120);
+const ok=r=>{if(r.error)throw r.error;return r.data};
+
+/* Encryption: AES-256-GCM, key derived from the password with PBKDF2 in this browser. */
+const enc=new TextEncoder(), dec=new TextDecoder();
+const b64=b=>{let s="";const u=new Uint8Array(b);for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let KEY=null;
+async function deriveKey(pass,salt){
+ const base=await crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function seal(v){
+ if(v==null)return null;
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},KEY,enc.encode(String(v))));
+ const out=new Uint8Array(12+ct.length);out.set(iv);out.set(ct,12);
+ return "enc:"+b64(out);
+}
+async function unseal(v){
+ if(typeof v!=="string"||!v.startsWith("enc:"))return v;
+ try{const raw=unb64(v.slice(4));return dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},KEY,raw.slice(12)))}
+ catch(e){return "[unreadable]"}
+}
+
+/* Storage: Supabase when configured, otherwise this browser only. */
+const localDB=()=>{try{return Object.assign({folders:[],tasks:[],messages:[],board:[],vault:null},JSON.parse(localStorage.getItem(LKEY)))}catch(e){return{folders:[],tasks:[],messages:[],board:[],vault:null}}};
+const localWrite=fn=>{const db=localDB();fn(db);localStorage.setItem(LKEY,JSON.stringify(db));return{error:null}};
+const LOCAL={
+ async load(){const db=localDB();return{folders:db.folders,tasks:db.tasks}},
+ async latest(){return localDB().messages.slice(-50)},
+ async older(before){return localDB().messages.filter(m=>m.id<before).slice(-50)},
+ async newer(after){return localDB().messages.filter(m=>m.id>after)},
+ async board(){return localDB().board},
+ async addFolder(name){return localWrite(db=>db.folders.push({id:uid(),name,created_at:now()}))},
+ async addTask(folder_id,text,deadline,author){return localWrite(db=>db.tasks.push({id:uid(),folder_id,text,deadline:deadline||null,author,done:false,pinned:false,created_at:now()}))},
+ async patchTask(id,patch){return localWrite(db=>{const t=db.tasks.find(x=>x.id===id);if(t)Object.assign(t,patch)})},
+ async sendMessage(row){return localWrite(db=>db.messages.push({id:Date.now()*1000+Math.floor(Math.random()*1000),...row,created_at:now()}))},
+ async addItem(item){let row;const r=localWrite(db=>{row={id:uid(),...item,created_at:now()};db.board.push(row)});return{data:row,error:r.error}},
+ async deleteItem(id){return localWrite(db=>{db.board=db.board.filter(x=>x.id!==id)})},
+ async getVault(){return localDB().vault},
+ async setVault(v){return localWrite(db=>{db.vault=v})}
+};
+const SUPA={
+ async load(){const [f,t]=await Promise.all([sb.from("folders").select("*").order("created_at"),sb.from("tasks").select("*").order("created_at")]);if(f.error||t.error)throw(f.error||t.error);return{folders:f.data,tasks:t.data}},
+ async latest(){return ok(await sb.from("messages").select("*").order("id",{ascending:false}).limit(50)).reverse()},
+ async older(before){return ok(await sb.from("messages").select("*").lt("id",before).order("id",{ascending:false}).limit(50)).reverse()},
+ async newer(after){return ok(await sb.from("messages").select("*").gt("id",after).order("id",{ascending:true}).limit(200))},
+ async board(){return ok(await sb.from("board_items").select("*").order("created_at"))},
+ addFolder:name=>sb.from("folders").insert({id:uid(),name}),
+ addTask:(folder_id,text,deadline,author)=>sb.from("tasks").insert({folder_id,text,deadline:deadline||null,author}),
+ patchTask:(id,patch)=>sb.from("tasks").update(patch).eq("id",id),
+ sendMessage:row=>sb.from("messages").insert(row),
+ addItem:item=>sb.from("board_items").insert(item).select().single(),
+ deleteItem:id=>sb.from("board_items").delete().eq("id",id),
+ async getVault(){const r=await sb.from("vault").select("*").eq("id",1).maybeSingle();if(r.error)throw r.error;return r.data},
+ async setVault(v){return sb.from("vault").insert({id:1,...v})}
+};
+const base=LIVE?SUPA:LOCAL;
+
+/* Everything that goes to the database is encrypted here, and decrypted on the way back. */
+const dm=async m=>({...m,author:await unseal(m.author),body:await unseal(m.body),file_name:await unseal(m.file_name),file_type:await unseal(m.file_type)});
+const dt=async t=>({...t,text:await unseal(t.text),author:await unseal(t.author)});
+const df=async f=>({...f,name:await unseal(f.name)});
+const di=async it=>{const c=(it.data||{}).c;return{...it,author:await unseal(it.author),data:c?JSON.parse(await unseal(c)):it.data}};
+const api={
+ async load(){const r=await base.load();return{folders:await Promise.all(r.folders.map(df)),tasks:await Promise.all(r.tasks.map(dt))}},
+ async latest(){return Promise.all((await base.latest()).map(dm))},
+ async older(b){return Promise.all((await base.older(b)).map(dm))},
+ async newer(a){return Promise.all((await base.newer(a)).map(dm))},
+ async board(){return Promise.all((await base.board()).map(di))},
+ async addFolder(name){return base.addFolder(await seal(name))},
+ async addTask(f,text,deadline,author){return base.addTask(f,await seal(text),deadline,await seal(author))},
+ patchTask:(id,patch)=>base.patchTask(id,patch),
+ async sendMessage(row){return base.sendMessage({...row,author:await seal(row.author),body:await seal(row.body),file_name:await seal(row.file_name),file_type:await seal(row.file_type)})},
+ async addItem(item){return base.addItem({...item,author:await seal(item.author),data:{c:await seal(JSON.stringify(item.data))}})},
+ deleteItem:id=>base.deleteItem(id)
+};
+
+async function uploadFile(file){
+ if(!LIVE)return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(file)});
+ const path=uid()+"/"+safeName(file.name);
+ const type=/svg/i.test(file.type)?"application/octet-stream":(file.type||"application/octet-stream");
+ const {error}=await sb.storage.from("uploads").upload(path,file,{contentType:type});
+ if(error)throw error;
+ return sb.storage.from("uploads").getPublicUrl(path).data.publicUrl;
+}
+
+/* Password gate */
+const CHECK="command-center-ok";
+async function unlock(pass){
+ const v=await base.getVault();
+ if(!v){
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  KEY=await deriveKey(pass,salt);
+  await base.setVault({salt:b64(salt),verifier:await seal(CHECK)});
+  return;
+ }
+ KEY=await deriveKey(pass,unb64(v.salt));
+ if(await unseal(v.verifier)!==CHECK){KEY=null;throw new Error("Wrong password")}
+}
+$("lockForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=$("unlockBtn"), pass=$("pass").value;
+ $("lockErr").textContent="";btn.disabled=true;
+ try{await unlock(pass);$("lock").hidden=true;start()}
+ catch(err){$("lockErr").textContent=err.message||"Could not unlock";$("pass").select()}
+ finally{btn.disabled=false}
+});
+$("lockBtn").addEventListener("click",()=>location.reload());
+
+/* State */
+let data={folders:[],tasks:[]};
+let msgs=[],hasOlder=true,loadingOlder=false;
+let board=[];
+const mine=[];
+const closed=new Set();
+let me=localStorage.getItem("cc-name")||"";
+const who=()=>me.trim()||"Anonymous";
+const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const folderName=id=>(data.folders.find(f=>f.id===id)||{}).name||"Unknown folder";
+let toastTimer;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3200)}
+
+async function refreshAll(){
+ try{await Promise.all([reloadTasks(),syncNew(),loadBoard()])}catch(e){toast("Could not refresh: "+(e.message||e))}
+}
+async function act(p){
+ try{const r=await p;if(r&&r.error)throw r.error;await refreshAll();return r}
+ catch(e){toast("Could not save: "+(e.message||e));return null}
+}
+async function reloadTasks(){data=await api.load();render()}
+
+/* Tasks */
+function render(){
+ const keep={};
+ document.querySelectorAll("[data-keep]").forEach(el=>keep[el.dataset.keep]=el.value);
+ const today=todayISO();
+ const pinned=data.tasks.filter(t=>t.pinned);
+ $("pinList").innerHTML=pinned.length?pinned.map(t=>`<li class="${t.done?"is-done":""}"><b>${esc(t.text)}</b><small>${esc(folderName(t.folder_id))}${t.deadline?" · due "+esc(t.deadline):""}</small><button data-pin="${esc(t.id)}">Unpin</button></li>`).join(""):'<li class="empty">Nothing pinned yet.</li>';
+ $("folders").innerHTML=data.folders.map(f=>{
+  const list=data.tasks.filter(t=>t.folder_id===f.id);
+  const n=list.filter(t=>t.done).length;
+  const rows=list.map(t=>{
+   const late=t.deadline&&!t.done&&t.deadline<today;
+   return `<li class="task${t.done?" done":""}"><label><input type="checkbox" data-done="${esc(t.id)}"${t.done?" checked":""}><span>${esc(t.text)}</span></label><div class="meta">${t.deadline?`<span class="due${late?" late":""}">${late?"Overdue · ":"Due "}${esc(t.deadline)}</span>`:""}<span>by ${esc(t.author||"Anonymous")}</span><button data-pin="${esc(t.id)}">${t.pinned?"Unpin":"Pin"}</button></div></li>`;
+  }).join("");
+  return `<details class="folder" data-id="${esc(f.id)}"${closed.has(f.id)?"":" open"}><summary class="tab">${esc(f.name)} <span>${n} / ${list.length}</span></summary><div class="fbody"><ul class="tasks">${rows||'<li class="empty">No tasks yet. Add the first one below.</li>'}</ul><form class="add" data-folder="${esc(f.id)}"><input name="text" data-keep="t-${esc(f.id)}" maxlength="300" placeholder="Add a task" required><input name="deadline" type="date" aria-label="Deadline"><button>Add task</button></form></div></details>`;
+ }).join("")||'<p class="empty">No folders yet. Create one above.</p>';
+ document.querySelectorAll("[data-keep]").forEach(el=>{if(keep[el.dataset.keep]!==undefined)el.value=keep[el.dataset.keep]});
+}
+
+/* Chat: infinite history, any file type */
+function msgHTML(m){
+ const f=m.file_url, isImg=f&&/^image\//.test(m.file_type||"")&&!/svg/i.test(m.file_type);
+ const file=!f?"":isImg
+  ?`<a class="pv" href="${esc(f)}" target="_blank" rel="noopener"><img src="${esc(f)}" alt="${esc(m.file_name)}" loading="lazy" onerror="this.closest('.pv').classList.add('nopv')"><span class="nopvtxt">Preview not supported in this browser. Click to open.</span></a><small>${esc(m.file_name)} ${fmtSize(m.file_size)}</small>`
+  :`<a class="filecard" href="${esc(f)}" download="${esc(m.file_name)}">📄 ${esc(m.file_name)} <small>${fmtSize(m.file_size)}</small></a>`;
+ return `<div class="msg"><div class="mh"><b>${esc(m.author||"Anonymous")}</b><time>${new Date(m.created_at).toLocaleString()}</time></div>${m.body?`<p>${esc(m.body)}</p>`:""}${file}</div>`;
+}
+async function initChat(){
+ msgs=await api.latest();
+ hasOlder=msgs.length===50;
+ $("chatlog").innerHTML=`<div id="older" class="empty">${hasOlder?"Scroll up for older messages":"Start of chat"}</div>`+(msgs.map(msgHTML).join("")||'<p class="empty">No messages yet. Say hello or drop a file here.</p>');
+ const log=$("chatlog");log.scrollTop=log.scrollHeight;
+}
+async function syncNew(){
+ if(!msgs.length){await initChat();return}
+ const fresh=await api.newer(msgs[msgs.length-1].id);
+ if(!fresh.length)return;
+ msgs.push(...fresh);
+ const log=$("chatlog");
+ const atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<120;
+ log.insertAdjacentHTML("beforeend",fresh.map(msgHTML).join(""));
+ if(atBottom||fresh.some(m=>m.author===who()))log.scrollTop=log.scrollHeight;
+}
+async function loadOlder(){
+ if(loadingOlder||!hasOlder||!msgs.length)return;
+ loadingOlder=true;
+ try{
+  const log=$("chatlog"), sentinel=$("older");
+  const old=await api.older(msgs[0].id);
+  hasOlder=old.length===50;
+  msgs=[...old,...msgs];
+  const h=log.scrollHeight;
+  sentinel.insertAdjacentHTML("afterend",old.map(msgHTML).join(""));
+  log.scrollTop+=log.scrollHeight-h;
+  sentinel.textContent=hasOlder?"Scroll up for older messages":"Start of chat";
+ }catch(e){toast("Could not load older messages: "+(e.message||e))}
+ finally{loadingOlder=false}
+}
+async function sendFiles(text,files){
+ const author=who();
+ const list=files.length?files:[null];
+ for(let i=0;i<list.length;i++){
+  const f=list[i];
+  const row={author,body:(i===0&&text)?text:null};
+  if(f){
+   toast(`Uploading ${i+1} of ${list.length}: ${f.name}`);
+   try{row.file_url=await uploadFile(f)}catch(err){toast("Upload failed: "+(err.message||err));continue}
+   row.file_name=f.name;row.file_type=f.type||"";row.file_size=f.size;
+  }
+  if(!row.body&&!row.file_url)continue;
+  await act(api.sendMessage(row));
+ }
+}
+
+/* Whiteboard */
+const svg=$("board");
+let boardTool="pen", color="#1d1a16", size=6, drawing=null;
+function pathD(p){return "M"+p.map(q=>q[0]+" "+q[1]).join(" L")}
+function drawBoard(){
+ $("items").innerHTML=board.map(it=>{
+  const d=it.data||{};
+  if(it.kind==="stroke")return `<path data-id="${esc(it.id)}" d="${pathD(d.points)}" stroke="${esc(d.color)}" stroke-width="${Number(d.width)||4}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(it.kind==="text")return `<text data-id="${esc(it.id)}" x="${Number(it.x)}" y="${Number(it.y)}" fill="${esc(d.color)}" font-size="${Number(d.size)||24}" font-family="Noto Serif SC, Georgia, serif">${esc(d.text)}</text>`;
+  if(it.kind==="image")return `<image data-id="${esc(it.id)}" href="${esc(d.url)}" x="${Number(it.x)}" y="${Number(it.y)}" width="${Number(d.w)}" height="${Number(d.h)}"/>`;
+  return "";
+ }).join("");
+}
+async function loadBoard(){board=await api.board();drawBoard()}
+const toLogical=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return[Math.round(q.x),Math.round(q.y)]};
+async function addItem(item){const r=await act(api.addItem({...item,author:who()}));if(r&&r.data)mine.push(r.data.id)}
+function imgSize(url){return new Promise(res=>{const i=new Image();i.onload=()=>res([i.naturalWidth||4,i.naturalHeight||3]);i.onerror=()=>res([4,3]);i.src=url})}
+async function placeFile(f,pos){
+ if(!/^image\//.test(f.type)){toast("The whiteboard takes images. Send other files in Chat.");return}
+ try{
+  toast("Uploading "+f.name+"…");
+  const url=await uploadFile(f);
+  const [w,h]=await imgSize(url);
+  const W=420,H=Math.round(420*h/w);
+  const [x,y]=pos||[800,450];
+  await addItem({kind:"image",x:Math.round(x-W/2),y:Math.round(y-H/2),data:{url,w:W,h:H}});
+ }catch(err){toast("Upload failed: "+(err.message||err))}
+}
+svg.addEventListener("pointerdown",async e=>{
+ const hit=e.target.closest("[data-id]");
+ if(boardTool==="eraser"){if(hit)await act(api.deleteItem(hit.dataset.id));return}
+ const [x,y]=toLogical(e);
+ if(boardTool==="text"){
+  const t=prompt("Text to place on the board:");
+  if(t&&t.trim())await addItem({kind:"text",x,y,data:{text:t.trim().slice(0,300),color,size:Math.max(18,size*3)}});
+  return;
+ }
+ drawing={pts:[[x,y]],el:document.createElementNS(NS,"path")};
+ drawing.el.setAttribute("stroke",color);drawing.el.setAttribute("stroke-width",size);
+ drawing.el.setAttribute("fill","none");drawing.el.setAttribute("stroke-linecap","round");drawing.el.setAttribute("stroke-linejoin","round");
+ svg.appendChild(drawing.el);svg.setPointerCapture(e.pointerId);
+});
+svg.addEventListener("pointermove",e=>{if(!drawing)return;const [x,y]=toLogical(e);drawing.pts.push([x,y]);drawing.el.setAttribute("d",pathD(drawing.pts))});
+const endStroke=async()=>{
+ if(!drawing)return;
+ const d=drawing;drawing=null;d.el.remove();
+ if(d.pts.length>1)await addItem({kind:"stroke",x:0,y:0,data:{points:d.pts,color,width:size}});
+};
+svg.addEventListener("pointerup",endStroke);
+svg.addEventListener("pointercancel",endStroke);
+document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{
+ boardTool=b.dataset.tool;
+ document.querySelectorAll("[data-tool]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+ svg.style.cursor=boardTool==="eraser"?"not-allowed":boardTool==="text"?"text":"crosshair";
+}));
+$("color").addEventListener("input",e=>color=e.target.value);
+$("size").addEventListener("input",e=>size=Number(e.target.value));
+$("undo").addEventListener("click",async()=>{const id=mine.pop();if(id)await act(api.deleteItem(id))});
+$("imgBtn").addEventListener("click",()=>$("boardFile").click());
+$("boardFile").addEventListener("change",async e=>{const files=[...e.target.files];e.target.value="";for(const f of files)await placeFile(f)});
+const bw=$("boardWrap");
+bw.addEventListener("dragover",e=>e.preventDefault());
+bw.addEventListener("drop",async e=>{
+ e.preventDefault();
+ const pos=toLogical(e);
+ const files=[...e.dataTransfer.files];
+ for(let i=0;i<files.length;i++)await placeFile(files[i],[pos[0]+i*30,pos[1]+i*30]);
+});
+
+/* Views */
+function setView(v){
+ const map={tasks:"viewTasks",chat:"viewChat",board:"viewBoard"};
+ for(const k in map)$(map[k]).hidden=k!==v;
+ document.querySelectorAll(".ftab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.view===v)));
+ $("aside").hidden=v==="board";
+ $("app").classList.toggle("full",v==="board");
+ if(v==="board")loadBoard().catch(()=>{});
+}
+
+/* Events */
+document.querySelectorAll(".ftab").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+$("who").value=me;
+$("who").addEventListener("change",e=>{me=e.target.value.trim();localStorage.setItem("cc-name",me)});
+
+document.addEventListener("submit",async e=>{
+ const f=e.target;
+ if(f.id==="newFolder"){
+  e.preventDefault();
+  const name=f.elements.name.value.trim();if(!name)return;
+  f.reset();await act(api.addFolder(name));
+ }else if(f.classList.contains("add")){
+  e.preventDefault();
+  const text=f.elements.text.value.trim();if(!text)return;
+  const deadline=f.elements.deadline.value, folder=f.dataset.folder;
+  f.reset();await act(api.addTask(folder,text,deadline,who()));
+ }
+});
+document.addEventListener("change",e=>{
+ if(e.target.dataset.done!==undefined)act(api.patchTask(e.target.dataset.done,{done:e.target.checked}));
+});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-pin]");if(!b)return;
+ const t=data.tasks.find(x=>x.id===b.dataset.pin);if(t)act(api.patchTask(t.id,{pinned:!t.pinned}));
+});
+
+$("chatForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const input=$("chatInput"), text=input.value.trim();
+ if(!text)return;
+ input.value="";
+ await sendFiles(text,[]);
+});
+$("chatFile").addEventListener("change",async e=>{
+ const text=$("chatInput").value.trim();$("chatInput").value="";
+ const files=[...e.target.files];e.target.value="";
+ await sendFiles(text,files);
+});
+const vc=$("viewChat");
+vc.addEventListener("dragover",e=>{e.preventDefault();vc.classList.add("dragging")});
+vc.addEventListener("dragleave",e=>{if(!vc.contains(e.relatedTarget))vc.classList.remove("dragging")});
+vc.addEventListener("drop",async e=>{
+ e.preventDefault();vc.classList.remove("dragging");
+ const input=$("chatInput"), text=input.value.trim();input.value="";
+ const files=[...e.dataTransfer.files];
+ if(!files.length&&!text)return;
+ await sendFiles(text,files);
+});
+$("chatlog").addEventListener("scroll",()=>{if($("chatlog").scrollTop<120)loadOlder()});
+
+document.addEventListener("toggle",e=>{
+ const d=e.target;
+ if(d.matches&&d.matches("details.folder")){d.open?closed.delete(d.dataset.id):closed.add(d.dataset.id)}
+},true);
+
+if(!LIVE){
+ const bn=$("banner");
+ bn.hidden=false;
+ bn.textContent="Shared mode is off. Add your Supabase keys to config.js (see README). Until then, everything saves only in this browser.";
+}
+
+/* Starts only after the password unlocks the site */
+let started=false;
+function start(){
+ if(started)return;started=true;
+ setView("tasks");
+ refreshAll();
+ if(LIVE){
+  sb.channel("command-center").on("postgres_changes",{event:"*",schema:"public"},p=>{
+   if(p.table==="messages")syncNew().catch(()=>{});
+   else if(p.table==="board_items")loadBoard().catch(()=>{});
+   else reloadTasks().catch(()=>{});
+  }).subscribe();
+ }else{
+  window.addEventListener("storage",e=>{if(e.key===LKEY)refreshAll()});
+ }
+}
+$("pass").focus();
+</script>
+</body>
+</html>
