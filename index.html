@@ -6,116 +6,133 @@
 <title>Startup Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
-:root{--paper:#fbf9f3;--kraft:#ead7a6;--ink:#1d1a16;--ink2:#5b5447;--seal:#b3261e;--line:#c9b68c;--late:#a3201a}
+:root{--bg:#f4f4f2;--ink:#18181b;--ink2:#55555c;--red:#d62b2b;--teal:#1d3b44;--cream:#f2ead6;--line:rgba(24,24,27,.12);--glass:rgba(255,255,255,.6)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#fff 0%,#fbf9f3 50%,#efe5cc 100%);color:var(--ink);font:15px/1.55 'Noto Serif SC',Georgia,serif}
-h1{font:700 30px/1.1 'Cormorant Garamond',Georgia,serif;margin:0}
-small,.muted{color:var(--ink2)}
+body{margin:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(#d2d2cd 1.2px,transparent 1.5px);background-size:22px 22px;color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;perspective:1400px;overflow-x:hidden}
+h1{font:800 40px/1.05 Inter,sans-serif;letter-spacing:-.03em;margin:0}
+small,.muted{color:var(--ink2);font-size:15px}
 input,button,label{font:inherit}
-.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;max-width:1240px;margin:0 auto;padding:20px 18px 0}
-.brand{display:flex;align-items:center;gap:12px}
-.seal{display:inline-flex;width:40px;height:40px;background:var(--seal);color:#fff;font:24px 'Ma Shan Zheng',serif;align-items:center;justify-content:center;border-radius:4px;transform:rotate(-4deg);box-shadow:2px 2px 0 #5c110c;flex:0 0 auto}
-.tabs{display:flex;gap:6px;align-self:flex-end}
-.ftab{padding:10px 24px;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;background:var(--kraft);color:var(--ink2);cursor:pointer;margin-bottom:-1px;font-weight:600}
-.ftab[aria-selected="true"]{background:var(--paper);color:var(--ink);border-top:3px solid var(--seal)}
-.who{font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center}
-.who input{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;width:150px}
-.lockbtn{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:13px}
-.banner{max-width:1240px;margin:14px auto 0;padding:10px 16px;background:#fff4d6;border:1px solid #d2b06a;border-radius:10px;font-size:14px}
-.lock{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--paper);z-index:20;padding:20px}
-.lockbox{display:grid;gap:12px;width:min(340px,100%);text-align:center}
-.lockbox h2{margin:6px 0 0;font:700 26px 'Cormorant Garamond',serif}
-.lockbox input{padding:12px;font-size:22px;letter-spacing:.3em;text-align:center;border:1px solid var(--line);border-radius:10px;background:#fff}
-.lockbox button{padding:12px;border:0;border-radius:10px;background:var(--seal);color:#fff;cursor:pointer;font-size:16px}
-.lockbox button:disabled{opacity:.6}
-.err{color:var(--seal);min-height:1.5em;margin:0;font-size:14px}
-.app{display:grid;grid-template-columns:270px 1fr;gap:22px;max-width:1240px;margin:0 auto;padding:18px}
+.top{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;max-width:1300px;margin:auto;padding:28px 24px 10px}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--red);color:#fff;font:34px 'Ma Shan Zheng',serif;box-shadow:6px 8px 0 var(--ink)}
+.plum{position:absolute;right:0;top:0;width:min(420px,50vw);opacity:.95;pointer-events:none}
+.tabs{display:flex;gap:6px;padding:8px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid #fff;border-radius:22px;box-shadow:0 14px 30px #0001;position:relative;z-index:1}
+.ftab{padding:12px 24px;border:0;border-radius:15px;background:transparent;color:var(--ink2);font-weight:800;font-size:17px;cursor:pointer}
+.ftab[aria-selected="true"]{background:var(--ink);color:#fff}
+.who{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink2);position:relative;z-index:1}
+.who input{padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;width:170px;font-size:16px}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:15px;padding:12px 20px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 18px #0003}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.banner{max-width:1300px;margin:12px auto 0;padding:12px 18px;background:#fff7e0;border:1px solid #e4c97a;border-radius:16px;font-size:15px}
+.lock{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);background-image:radial-gradient(#d2d2cd 1.2px,transparent 1.5px);background-size:22px 22px;z-index:20;padding:20px}
+.lockbox{position:relative;display:grid;gap:14px;width:min(400px,100%);text-align:center;background:var(--glass);backdrop-filter:blur(16px);border:1px solid #fff;border-radius:28px;padding:34px 28px;box-shadow:0 30px 60px -20px #0004}
+.lockbox h2{margin:4px 0 0;font:800 30px Inter,sans-serif;letter-spacing:-.02em}
+.lockbox input{padding:16px;font-size:26px;letter-spacing:.35em;text-align:center;border:1px solid var(--line);border-radius:18px;background:#fff}
+.lockbox .btn{padding:16px;font-size:18px}
+.lockbox .btn:disabled{opacity:.6}
+.err{color:var(--red);min-height:1.5em;margin:0;font-size:15px;font-weight:600}
+.app{display:grid;grid-template-columns:330px 1fr;gap:28px;max-width:1300px;margin:auto;padding:16px 24px 48px;align-items:start}
 .app.full{grid-template-columns:1fr}
 main{min-width:0}
-.pins{background:#fffdf7;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:16px;align-self:start;position:sticky;top:16px;box-shadow:6px 8px 0 #1d1a1618}
-.pins h2{margin:0;font:700 22px 'Cormorant Garamond',serif}
-.pins ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
-.pins li{border-left:3px solid var(--seal);background:#fff;padding:8px 10px;border-radius:6px}
-.pins li b{display:block;font-size:14px}
-.pins li small{display:block}
-.pins li.is-done b{text-decoration:line-through;color:#9a9080}
-.pins button{margin-top:4px;border:0;background:none;color:var(--seal);text-decoration:underline;cursor:pointer;padding:0;font-size:12px}
-.newfolder{display:flex;gap:8px;flex-wrap:wrap}
-.newfolder input,.add input,.chatform input{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}
-.newfolder input{flex:1;max-width:340px}
-.newfolder button,.add button,.chatform button{padding:9px 16px;border:0;border-radius:8px;background:var(--seal);color:#fff;cursor:pointer}
-details.folder{margin-top:20px}
-summary.tab{display:inline-flex;gap:10px;align-items:center;list-style:none;cursor:pointer;padding:9px 18px;background:var(--kraft);border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;font-weight:600;position:relative;top:1px}
+.pins{position:sticky;top:18px;padding:24px;color:#fff;border-radius:6px 26px 26px 26px;background:linear-gradient(160deg,#1d3b44 0%,#18181b 45%,#5a1414 80%,#d62b2b 120%);box-shadow:12px 14px 0 var(--ink)}
+.pins::before{content:"";position:absolute;left:0;top:-28px;width:46%;height:30px;border-radius:16px 16px 0 0;background:inherit}
+.pins h2{margin:0;font:800 26px Inter,sans-serif}
+.pins .muted{color:#c9c9cf;font-size:15px}
+.pins ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.pins li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);border-radius:16px;padding:12px 14px}
+.pins li b{display:block;font-size:16px}
+.pins li small{display:block;color:#cfd0d6}
+.pins li.is-done b{text-decoration:line-through;opacity:.6}
+.pins button{margin-top:6px;border:0;background:none;color:#ffd1d1;text-decoration:underline;cursor:pointer;padding:0;font-size:14px}
+.newfolder{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.newfolder input,.add input,.chatform input{padding:12px 14px;border:1px solid var(--line);border-radius:15px;background:#fff;min-width:0;font-size:16px}
+.newfolder input{flex:1;max-width:360px}
+details.folder{margin-top:30px;position:relative;transform-style:preserve-3d}
+summary.tab{display:inline-flex;align-items:center;gap:12px;list-style:none;cursor:pointer;padding:14px 24px 16px;border-radius:20px 20px 0 0;background:var(--art);color:#fff;font-weight:800;font-size:19px;box-shadow:0 -1px 0 rgba(255,255,255,.5) inset;position:relative;top:1px}
 summary.tab::-webkit-details-marker{display:none}
-summary.tab span{font-size:13px;color:var(--ink2);font-weight:400}
-details[open] summary.tab{background:var(--paper)}
-.fbody{background:var(--paper);border:1px solid var(--line);border-radius:0 12px 12px 12px;padding:12px 14px 14px;box-shadow:6px 8px 0 #1d1a1614}
-.tasks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.task{background:#fff;border:1px solid #e4dbc6;border-radius:8px;padding:9px 12px}
-.task label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
-.task input[type=checkbox]{margin-top:4px;accent-color:var(--seal);width:17px;height:17px;flex:0 0 auto}
-.task.done span{text-decoration:line-through;color:#9a9080}
-.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--ink2);margin-top:6px;padding-left:27px}
-.meta button{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 9px;cursor:pointer;font-size:12px}
-.due{padding:1px 8px;border-radius:999px;background:#efe6cf}
-.due.late{background:var(--late);color:#fff}
-.add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.add input[name=text]{flex:1;min-width:180px}
-.empty{color:var(--ink2);font-style:italic;padding:6px 2px}
-.chatlog{height:62vh;min-height:340px;overflow-y:auto;background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;align-content:start;gap:10px}
-.msg{background:#fff;border:1px solid #e4dbc6;border-radius:10px;padding:8px 12px}
-.mh{display:flex;justify-content:space-between;gap:10px;font-size:13px}
-.mh time{color:var(--ink2);font-size:12px}
-.msg p{margin:4px 0 0;white-space:pre-wrap;word-break:break-word}
-.pv{display:block;margin-top:8px}
-.pv img{display:block;max-width:100%;max-height:340px;border-radius:8px;border:1px solid #e4dbc6}
-.pv .nopvtxt{display:none;color:var(--ink2);font-size:13px}
+summary.tab .cnt{font-size:14px;font-weight:600;opacity:.85;background:rgba(0,0,0,.25);padding:2px 10px;border-radius:999px}
+summary.tab .suit{font-size:20px}
+.fbody{background:var(--glass);backdrop-filter:blur(18px);border:1px solid #fff;border-radius:6px 24px 24px 24px;padding:20px;box-shadow:0 26px 40px -16px #0004}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.task{position:relative;background:#fff;border:1px solid #e6e3da;border-radius:16px;padding:14px 16px 14px 52px;box-shadow:4px 5px 0 #e6e3da}
+.task .suit{position:absolute;left:14px;top:12px;font-size:22px;font-weight:800;color:var(--ink)}
+.task .suit.red{color:var(--red)}
+.task label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.task input[type=checkbox]{margin-top:6px;accent-color:var(--red);width:19px;height:19px;flex:0 0 auto}
+.task.done span{text-decoration:line-through;color:#9a9aa0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--ink2);margin-top:8px}
+.meta .btn{margin-left:auto;padding:5px 12px;font-size:13px;border-radius:10px}
+.due{padding:2px 10px;border-radius:999px;background:#ece8dc;font-weight:600}
+.due.late{background:var(--red);color:#fff}
+.add{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.add input[name=text]{flex:1;min-width:200px}
+.empty{color:var(--ink2);font-style:italic;padding:8px 2px}
+.chatlog{height:66vh;min-height:360px;overflow-y:auto;background:var(--glass);backdrop-filter:blur(16px);border:1px solid #fff;border-radius:6px 26px 26px 26px;padding:18px;display:grid;align-content:start;gap:12px;box-shadow:0 26px 40px -16px #0003}
+.msg{background:#fff;border:1px solid #e6e3da;border-radius:18px;padding:12px 16px;box-shadow:4px 5px 0 #e6e3da}
+.mh{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.mh time{color:var(--ink2);font-size:13px}
+.msg p{margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
+.pv{display:block;margin-top:10px}
+.pv img{display:block;max-width:100%;max-height:360px;border-radius:14px;border:1px solid #e6e3da}
+.pv .nopvtxt{display:none;color:var(--ink2);font-size:14px}
 .pv.nopv img{display:none}
 .pv.nopv .nopvtxt{display:inline}
-.filecard{display:inline-flex;gap:8px;align-items:center;margin-top:8px;padding:8px 12px;border:1px dashed var(--line);border-radius:8px;color:var(--ink);text-decoration:none;background:#fffdf7}
+.filecard{display:inline-flex;gap:10px;align-items:center;margin-top:10px;padding:10px 14px;border:1.5px dashed var(--ink);border-radius:14px;color:var(--ink);text-decoration:none;background:#fff}
 .filecard small{color:var(--ink2)}
-.chatform{display:flex;gap:8px;margin-top:12px;align-items:center}
-.chatform input{flex:1;padding:11px 14px;border-radius:10px}
-.attach{padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;white-space:nowrap}
-.chatform button{padding:11px 22px;border-radius:10px}
-#viewChat.dragging .chatlog{outline:3px dashed var(--seal);outline-offset:-6px}
-.boardbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.boardbar button{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
-.boardbar button[aria-pressed="true"]{background:var(--seal);color:#fff;border-color:var(--seal)}
-.boardbar label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink2)}
-.board{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fffdf7;border:1px solid var(--line);border-radius:12px;touch-action:none;cursor:crosshair;box-shadow:6px 8px 0 #1d1a1614}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;transition:transform .3s;max-width:90vw;z-index:30}
+.chatform{display:flex;gap:10px;margin-top:16px;align-items:center}
+.chatform input{flex:1;padding:14px 18px;border-radius:999px}
+.attach{padding:13px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;white-space:nowrap;font-weight:600}
+.chatform .btn{border-radius:999px;padding:14px 26px}
+#viewChat.dragging .chatlog{outline:3px dashed var(--red);outline-offset:-8px}
+.boardbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.boardbar button{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-weight:700;font-size:15px}
+.boardbar button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.boardbar label{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink2);font-weight:600}
+.board{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--cream);border:3px solid var(--ink);border-radius:22px;touch-action:none;cursor:crosshair;box-shadow:12px 14px 0 var(--ink)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:16px;transition:transform .35s;max-width:90vw;z-index:30;font-size:16px;font-weight:600}
 .toast.show{transform:translateX(-50%)}
-@media(max-width:860px){.app{grid-template-columns:1fr}.pins{position:static}.top{align-items:flex-start}.tabs{align-self:auto}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.fx:hover{animation-name:var(--ia);animation-duration:.7s;animation-timing-function:ease}
+.fx:active{transform:scale(.97)}
+.fx{transition:transform .2s,box-shadow .2s}
+@media(max-width:900px){.app{grid-template-columns:1fr}.pins{position:static;box-shadow:8px 10px 0 var(--ink)}.top{align-items:flex-start}.tabs{width:100%;justify-content:space-between}.plum{opacity:.35}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
+<svg class="plum" viewBox="0 0 420 260" aria-hidden="true">
+ <path d="M10 210 C90 170 150 120 230 110 S340 40 410 12" fill="none" stroke="#18181b" stroke-width="9" stroke-linecap="round"/>
+ <g fill="#fff" stroke="#c9c9c3" stroke-width="2">
+  <circle cx="150" cy="128" r="13"/><circle cx="180" cy="104" r="11"/><circle cx="262" cy="82" r="15"/>
+  <circle cx="312" cy="48" r="12"/><circle cx="356" cy="30" r="14"/><circle cx="222" cy="108" r="9"/>
+  <circle cx="392" cy="62" r="10"/><circle cx="286" cy="112" r="8"/>
+ </g>
+</svg>
+
 <div id="lock" class="lock">
  <form id="lockForm" class="lockbox">
-  <span class="seal" style="margin:0 auto">印</span>
+  <span class="mark" style="margin:0 auto">创</span>
   <h2>Enter password</h2>
   <p class="muted">Only people with the password can see tasks, chat, and the whiteboard. The first person to unlock a new site sets the password.</p>
   <input id="pass" type="password" inputmode="numeric" autocomplete="current-password" required>
-  <button id="unlockBtn">Unlock</button>
+  <button id="unlockBtn" class="btn">Unlock</button>
   <p id="lockErr" class="err"></p>
  </form>
 </div>
 
 <header class="top">
- <div class="brand"><span class="seal">创</span><div><h1>Startup Command Center</h1><small>Tasks, chat, and a shared whiteboard for everyone</small></div></div>
+ <div class="brand"><span class="mark">创</span><div><h1>Startup Command Center</h1><small>Tasks, chat, and a shared whiteboard for everyone</small></div></div>
  <nav class="tabs" role="tablist">
-  <button role="tab" class="ftab" data-view="tasks" aria-selected="true">Tasks</button>
-  <button role="tab" class="ftab" data-view="chat" aria-selected="false">Chat</button>
-  <button role="tab" class="ftab" data-view="board" aria-selected="false">Whiteboard</button>
+  <button role="tab" class="ftab fx" data-view="tasks" aria-selected="true">Tasks</button>
+  <button role="tab" class="ftab fx" data-view="chat" aria-selected="false">Chat</button>
+  <button role="tab" class="ftab fx" data-view="board" aria-selected="false">Whiteboard</button>
  </nav>
  <div class="who">
   <label>Your name <input id="who" maxlength="40" placeholder="Anonymous"></label>
-  <button id="lockBtn" class="lockbtn">Lock</button>
+  <button id="lockBtn" class="btn ghost fx">Lock</button>
  </div>
 </header>
 <div id="banner" class="banner" hidden></div>
@@ -129,7 +146,7 @@ details[open] summary.tab{background:var(--paper)}
   <section id="viewTasks">
    <form id="newFolder" class="newfolder">
     <input name="name" maxlength="60" placeholder="New folder name" required>
-    <button>Create folder</button>
+    <button class="btn fx">Create folder</button>
    </form>
    <div id="folders"></div>
   </section>
@@ -138,20 +155,20 @@ details[open] summary.tab{background:var(--paper)}
    <div id="chatlog" class="chatlog"></div>
    <form id="chatForm" class="chatform">
     <input id="chatInput" maxlength="5000" placeholder="Write a message, or drop any file here" autocomplete="off">
-    <label class="attach">📎 Attach<input id="chatFile" type="file" multiple hidden></label>
-    <button>Send</button>
+    <label class="attach fx">📎 Attach<input id="chatFile" type="file" multiple hidden></label>
+    <button class="btn fx">Send</button>
    </form>
   </section>
 
   <section id="viewBoard" hidden>
    <div class="boardbar">
-    <button data-tool="pen" aria-pressed="true">Pen</button>
-    <button data-tool="text" aria-pressed="false">Text</button>
-    <button data-tool="eraser" aria-pressed="false">Eraser</button>
-    <button id="imgBtn">Image</button>
-    <label>Color <input id="color" type="color" value="#1d1a16"></label>
+    <button class="fx" data-tool="pen" aria-pressed="true">Pen</button>
+    <button class="fx" data-tool="text" aria-pressed="false">Text</button>
+    <button class="fx" data-tool="eraser" aria-pressed="false">Eraser</button>
+    <button class="fx" id="imgBtn">Image</button>
+    <label>Color <input id="color" type="color" value="#18181b"></label>
     <label>Size <input id="size" type="range" min="2" max="30" value="6"></label>
-    <button id="undo">Undo</button>
+    <button class="fx" id="undo">Undo</button>
     <input id="boardFile" type="file" accept="image/*" multiple hidden>
    </div>
    <div id="boardWrap">
@@ -166,6 +183,24 @@ details[open] summary.tab{background:var(--paper)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
+/* 57 generated 3D animations: 34 entrance (en0-en33) and 23 interaction (ia0-ia22) */
+(function(){
+ let css="";
+ for(let i=0;i<34;i++){
+  const ax=["X","Y","Z"][i%3], ang=((i*37)%180)-90, dz=((i*53)%400)-300, dy=((i*17)%120)-60, sc=(70+(i*7)%30)/100;
+  css+=`@keyframes en${i}{from{opacity:0;transform:perspective(1000px) rotate${ax}(${ang}deg) translate3d(0,${dy}px,${dz}px) scale(${sc})}to{opacity:1;transform:none}}`;
+ }
+ for(let i=0;i<23;i++){
+  const ax=["X","Y"][i%2], a=((i*29)%60)-30, z=12+i*3;
+  css+=`@keyframes ia${i}{0%{transform:none}50%{transform:perspective(800px) rotate${ax}(${a}deg) translateZ(${z}px)}100%{transform:none}}`;
+ }
+ const s=document.createElement("style");s.textContent=css;document.head.appendChild(s);
+})();
+const ART=["linear-gradient(115deg,#1d3b44,#2d5f6e 40%,#1a2a30 70%,#d62b2b 100%)","linear-gradient(120deg,#c52b2b,#7a1818 45%,#f3b9b0 85%,#2b2b35)","linear-gradient(110deg,#2d4a7a,#7aa0c4 45%,#e8eef5 90%)","linear-gradient(100deg,#18181b,#5a1b1b 50%,#d62b2b)","linear-gradient(120deg,#f2ead6,#d9c9a3 50%,#f7f3ea)"];
+const SUITS=["♠","♥","♦","♣"];
+const tagFx=()=>document.querySelectorAll(".fx").forEach((el,k)=>el.style.setProperty("--ia","ia"+(k%23)));
+const enter=(el,k)=>{el.style.animation=`en${k%34} .9s cubic-bezier(.2,.8,.2,1) ${k*70}ms backwards`;el.addEventListener("animationend",()=>{el.style.animation=""},{once:true})};
+
 const $=id=>document.getElementById(id);
 const cfg=window.APP_CONFIG||{};
 const LIVE=!!(window.supabase&&cfg.supabaseUrl&&cfg.supabaseAnonKey&&!cfg.supabaseUrl.includes("YOUR-PROJECT")&&!cfg.supabaseAnonKey.includes("YOUR-ANON"));
@@ -293,6 +328,7 @@ let msgs=[],hasOlder=true,loadingOlder=false;
 let board=[];
 const mine=[];
 const closed=new Set();
+let firstRender=true;
 let me=localStorage.getItem("cc-name")||"";
 const who=()=>me.trim()||"Anonymous";
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
@@ -309,23 +345,30 @@ async function act(p){
 }
 async function reloadTasks(){data=await api.load();render()}
 
-/* Tasks */
+/* Tasks: glass folders with playing-card rows */
 function render(){
  const keep={};
  document.querySelectorAll("[data-keep]").forEach(el=>keep[el.dataset.keep]=el.value);
  const today=todayISO();
+ let k=0;
  const pinned=data.tasks.filter(t=>t.pinned);
- $("pinList").innerHTML=pinned.length?pinned.map(t=>`<li class="${t.done?"is-done":""}"><b>${esc(t.text)}</b><small>${esc(folderName(t.folder_id))}${t.deadline?" · due "+esc(t.deadline):""}</small><button data-pin="${esc(t.id)}">Unpin</button></li>`).join(""):'<li class="empty">Nothing pinned yet.</li>';
- $("folders").innerHTML=data.folders.map(f=>{
+ $("pinList").innerHTML=pinned.length?pinned.map(t=>`<li class="fx${t.done?" is-done":""}"><b>${esc(t.text)}</b><small>${esc(folderName(t.folder_id))}${t.deadline?" · due "+esc(t.deadline):""}</small><button data-pin="${esc(t.id)}">Unpin</button></li>`).join(""):'<li class="muted">Nothing pinned yet.</li>';
+ $("folders").innerHTML=data.folders.map((f,fi)=>{
   const list=data.tasks.filter(t=>t.folder_id===f.id);
   const n=list.filter(t=>t.done).length;
-  const rows=list.map(t=>{
-   const late=t.deadline&&!t.done&&t.deadline<today;
-   return `<li class="task${t.done?" done":""}"><label><input type="checkbox" data-done="${esc(t.id)}"${t.done?" checked":""}><span>${esc(t.text)}</span></label><div class="meta">${t.deadline?`<span class="due${late?" late":""}">${late?"Overdue · ":"Due "}${esc(t.deadline)}</span>`:""}<span>by ${esc(t.author||"Anonymous")}</span><button data-pin="${esc(t.id)}">${t.pinned?"Unpin":"Pin"}</button></div></li>`;
+  const rows=list.map((t,j)=>{
+   const late=t.deadline&&!t.done&&t.deadline<today, red=j%4===1||j%4===2;
+   return `<li class="task fx${t.done?" done":""}"><span class="suit${red?" red":""}">${SUITS[j%4]}</span><label><input type="checkbox" data-done="${esc(t.id)}"${t.done?" checked":""}><span>${esc(t.text)}</span></label><div class="meta">${t.deadline?`<span class="due${late?" late":""}">${late?"Overdue · ":"Due "}${esc(t.deadline)}</span>`:""}<span>by ${esc(t.author||"Anonymous")}</span><button class="btn fx" data-pin="${esc(t.id)}">${t.pinned?"Unpin":"Pin"}</button></div></li>`;
   }).join("");
-  return `<details class="folder" data-id="${esc(f.id)}"${closed.has(f.id)?"":" open"}><summary class="tab">${esc(f.name)} <span>${n} / ${list.length}</span></summary><div class="fbody"><ul class="tasks">${rows||'<li class="empty">No tasks yet. Add the first one below.</li>'}</ul><form class="add" data-folder="${esc(f.id)}"><input name="text" data-keep="t-${esc(f.id)}" maxlength="300" placeholder="Add a task" required><input name="deadline" type="date" aria-label="Deadline"><button>Add task</button></form></div></details>`;
+  return `<details class="folder" data-id="${esc(f.id)}"${closed.has(f.id)?"":" open"}><summary class="tab fx" style="--art:${ART[fi%ART.length]}"><span class="suit">${SUITS[fi%4]}</span>${esc(f.name)} <span class="cnt">${n} / ${list.length}</span></summary><div class="fbody"><ul class="tasks">${rows||'<li class="empty">No tasks yet. Add the first one below.</li>'}</ul><form class="add" data-folder="${esc(f.id)}"><input name="text" data-keep="t-${esc(f.id)}" maxlength="300" placeholder="Add a task" required><input name="deadline" type="date" aria-label="Deadline"><button class="btn fx">Add task</button></form></div></details>`;
  }).join("")||'<p class="empty">No folders yet. Create one above.</p>';
  document.querySelectorAll("[data-keep]").forEach(el=>{if(keep[el.dataset.keep]!==undefined)el.value=keep[el.dataset.keep]});
+ if(firstRender){
+  document.querySelectorAll("details.folder").forEach((el,i)=>enter(el,i));
+  document.querySelectorAll(".task").forEach((el,i)=>enter(el,i+2));
+  firstRender=false;
+ }
+ tagFx();
 }
 
 /* Chat: infinite history, any file type */
@@ -333,7 +376,7 @@ function msgHTML(m){
  const f=m.file_url, isImg=f&&/^image\//.test(m.file_type||"")&&!/svg/i.test(m.file_type);
  const file=!f?"":isImg
   ?`<a class="pv" href="${esc(f)}" target="_blank" rel="noopener"><img src="${esc(f)}" alt="${esc(m.file_name)}" loading="lazy" onerror="this.closest('.pv').classList.add('nopv')"><span class="nopvtxt">Preview not supported in this browser. Click to open.</span></a><small>${esc(m.file_name)} ${fmtSize(m.file_size)}</small>`
-  :`<a class="filecard" href="${esc(f)}" download="${esc(m.file_name)}">📄 ${esc(m.file_name)} <small>${fmtSize(m.file_size)}</small></a>`;
+  :`<a class="filecard fx" href="${esc(f)}" download="${esc(m.file_name)}">📄 ${esc(m.file_name)} <small>${fmtSize(m.file_size)}</small></a>`;
  return `<div class="msg"><div class="mh"><b>${esc(m.author||"Anonymous")}</b><time>${new Date(m.created_at).toLocaleString()}</time></div>${m.body?`<p>${esc(m.body)}</p>`:""}${file}</div>`;
 }
 async function initChat(){
@@ -341,6 +384,7 @@ async function initChat(){
  hasOlder=msgs.length===50;
  $("chatlog").innerHTML=`<div id="older" class="empty">${hasOlder?"Scroll up for older messages":"Start of chat"}</div>`+(msgs.map(msgHTML).join("")||'<p class="empty">No messages yet. Say hello or drop a file here.</p>');
  const log=$("chatlog");log.scrollTop=log.scrollHeight;
+ tagFx();
 }
 async function syncNew(){
  if(!msgs.length){await initChat();return}
@@ -385,13 +429,13 @@ async function sendFiles(text,files){
 
 /* Whiteboard */
 const svg=$("board");
-let boardTool="pen", color="#1d1a16", size=6, drawing=null;
+let boardTool="pen", color="#18181b", size=6, drawing=null;
 function pathD(p){return "M"+p.map(q=>q[0]+" "+q[1]).join(" L")}
 function drawBoard(){
  $("items").innerHTML=board.map(it=>{
   const d=it.data||{};
   if(it.kind==="stroke")return `<path data-id="${esc(it.id)}" d="${pathD(d.points)}" stroke="${esc(d.color)}" stroke-width="${Number(d.width)||4}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  if(it.kind==="text")return `<text data-id="${esc(it.id)}" x="${Number(it.x)}" y="${Number(it.y)}" fill="${esc(d.color)}" font-size="${Number(d.size)||24}" font-family="Noto Serif SC, Georgia, serif">${esc(d.text)}</text>`;
+  if(it.kind==="text")return `<text data-id="${esc(it.id)}" x="${Number(it.x)}" y="${Number(it.y)}" fill="${esc(d.color)}" font-size="${Number(d.size)||24}" font-family="Inter, Georgia, serif">${esc(d.text)}</text>`;
   if(it.kind==="image")return `<image data-id="${esc(it.id)}" href="${esc(d.url)}" x="${Number(it.x)}" y="${Number(it.y)}" width="${Number(d.w)}" height="${Number(d.h)}"/>`;
   return "";
  }).join("");
@@ -460,6 +504,7 @@ function setView(v){
  $("aside").hidden=v==="board";
  $("app").classList.toggle("full",v==="board");
  if(v==="board")loadBoard().catch(()=>{});
+ tagFx();
 }
 
 /* Events */
@@ -486,6 +531,13 @@ document.addEventListener("change",e=>{
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-pin]");if(!b)return;
  const t=data.tasks.find(x=>x.id===b.dataset.pin);if(t)act(api.patchTask(t.id,{pinned:!t.pinned}));
+});
+document.addEventListener("pointermove",e=>{
+ const el=e.target.closest&&e.target.closest("details.folder, .task");if(!el)return;
+ const r=el.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+ el.style.setProperty("--rx",(-y*8).toFixed(2)+"deg");
+ el.style.setProperty("--ry",(x*8).toFixed(2)+"deg");
 });
 
 $("chatForm").addEventListener("submit",async e=>{
@@ -539,6 +591,7 @@ function start(){
   window.addEventListener("storage",e=>{if(e.key===LKEY)refreshAll()});
  }
 }
+tagFx();
 $("pass").focus();
 </script>
 </body>
