@@ -1,0 +1,13 @@
+{
+  "name": "startup-command-center",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared chat, tasks and whiteboard with a built-in self-hosted backend",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.23.3"
+  }
+}
